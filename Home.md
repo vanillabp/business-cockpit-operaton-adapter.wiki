@@ -199,7 +199,7 @@ handler installed next to the engine's, so history is written exactly as before.
 added to any model for this, and a workflow whose end nobody modelled is still reported: a workflow
 terminated from the outside never reaches an end event, and Operaton records that as an end carrying a
 delete reason, which is what the cockpit shows as cancelled.
-[(why)](https://github.com/vanillabp/businesscockpit-camunda7-adapter/blob/main/DECISIONS.md#3-a-workflows-lifecycle-is-read-from-the-engines-history-and-only-for-an-instance-which-is-a-case-of-its-own)
+[(why)](https://github.com/vanillabp/businesscockpit-camunda7-adapter/blob/main/DECISIONS.md#3-a-workflows-lifecycle-is-read-from-the-engines-history-and-only-for-an-instance-which-is-a-case-of-its-own---a-suspension-is-not-an-update-see-decision-18)
 
 A model which ends a case on its own is not a cancellation. A terminate end event and an interrupting
 event subprocess both cut the remaining paths short, and Operaton writes the end they cause without a
@@ -368,7 +368,7 @@ sources as XA if something else in your application needs it.
 
 What does buy you one commit for both is giving the engine no database of its own: on one data source
 the entry is written in the transaction your code is in, on either platform.
-[(why)](https://github.com/vanillabp/businesscockpit-camunda7-adapter/blob/main/DECISIONS.md#5-the-outbox-entry-is-written-in-the-engines-transaction-unless-the-engine-has-its-own)
+[(why)](https://github.com/vanillabp/businesscockpit-camunda7-adapter/blob/main/DECISIONS.md#5-the-outbox-entry-is-written-in-the-engines-transaction-unless-the-engine-has-its-own---the-quarkus-paragraph-superseded-by-decision-17)
 
 ## Moving from Camunda 7
 
