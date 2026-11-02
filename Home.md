@@ -230,6 +230,39 @@ off, through an engine plugin or a customizer of its own, is told so while it bo
 end up with a cockpit which shows no case at all and says nothing.
 [(why)](https://github.com/vanillabp/businesscockpit-camunda7-adapter/blob/main/DECISIONS.md#7-an-engine-writing-none-of-the-process-history-the-cockpit-reads-ends-the-boot)
 
+### Suspended cases and tasks
+
+An operator can suspend a process instance in Operaton, for example in Operaton's Cockpit, through the REST
+API or with `RuntimeService.suspendProcessInstanceById`. Its user tasks cannot be worked on until somebody
+activates it again. The Business Cockpit shows such a task and such a case as suspended, and both stay in
+every list.
+
+Operaton switches the tasks without calling a task listener. The adapter learns about it from the history
+event Operaton writes for the instance, the same handler which reports the start and the end. It then
+reports every open user task of the instance and, where the instance is a case of its own, the case.
+Activating reports the same tasks and the case as active again. The suspension is not reported as a change
+of the case as well, so your details provider is not asked.
+
+These ways to suspend are all reported:
+
+- one process instance, or several at once, also as a batch,
+- a process definition together with its instances (`includeProcessInstances(true)`),
+- a process definition at a later moment, once that moment comes.
+
+A process definition suspended without its instances changes no instance. The running instances go on, so
+nothing is reported. An instance which was suspended already when its definition is suspended keeps what
+the cockpit shows about its own suspension.
+
+The cockpit also shows who suspended or activated the instance. That is the user signed in to Operaton on
+the thread which did it: set by `IdentityService.setAuthenticatedUserId`, or by Operaton's REST API when
+it asks for authentication. A batch which runs in the background shows the user who created the batch.
+A definition suspended at a later moment shows no person: Operaton's job executor does that work, and
+Operaton keeps no user for it.
+
+A process which a call activity started is not suspended together with its caller. Operaton does not do
+that, so its tasks can still be worked on, and the cockpit shows them as open. Suspending a step of a case
+shows its tasks as suspended, but not the case.
+
 ### What runs when
 
 The report is built while the engine's listener runs, and it travels with the outbox entry. The
