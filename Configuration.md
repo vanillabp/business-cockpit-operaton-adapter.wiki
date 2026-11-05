@@ -170,4 +170,4 @@ The module still has to name `i18n-languages` and `bpmn-description-language`. A
 nothing is reported the way its module is.
 
 An application coming from the version-1 cockpit adapter for Camunda 7 finds what changed against
-version 1 on the [Configuration page of the Camunda 7 adapter](https://github.com/vanillabp/businesscockpit-camunda7-adapter/wiki/Configuration#what-changed-against-version-1).
+version 1 on the [Configuration page of the Camunda 7 adapter](https://github.com/vanillabp/business-cockpit-camunda7-adapter/wiki/Configuration#what-changed-against-version-1).
