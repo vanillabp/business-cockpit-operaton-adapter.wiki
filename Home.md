@@ -57,7 +57,7 @@ One dependency; it pulls in the platform-neutral half of the cockpit adapter:
 <dependency>
   <groupId>io.vanillabp.businesscockpit</groupId>
   <artifactId>businesscockpit-operaton-adapter-spring-boot</artifactId>
-  <version>0.9.0-SNAPSHOT</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
@@ -69,9 +69,12 @@ The same one dependency; it is a Quarkus extension and it brings the neutral hal
 <dependency>
   <groupId>io.vanillabp.businesscockpit</groupId>
   <artifactId>businesscockpit-operaton-adapter-quarkus</artifactId>
-  <version>0.9.0-SNAPSHOT</version>
+  <version>1.0.0</version>
 </dependency>
 ```
+
+Both show the release 1.0.0. Until it is out, take the snapshot of `main`. Its version is the one
+in the pom of this repository.
 
 ### The smallest configuration which works
 
