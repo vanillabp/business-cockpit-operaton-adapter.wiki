@@ -49,6 +49,11 @@ Two outbox stores are fine as well. An application which keeps its workflow aggr
 persistences configures the cockpit once, and each report is written into the store the transaction of
 its own aggregate reaches, which VanillaBP works out from the workflow the event came from.
 
+Import the BOM of your platform (Spring Boot or Quarkus) first, then `io.vanillabp:vanillabp-bom` and
+`io.vanillabp.businesscockpit:business-cockpit-bom`, as [Taking versions](https://github.com/vanillabp/adapter-platform-integration/wiki/Platform-integrations#taking-versions-the-platform-bom-first)
+in the VanillaBP wiki explains. The cockpit adapter is not part of these BOMs, so its dependency below keeps a
+version of its own.
+
 ### Spring Boot
 
 One dependency; it pulls in the platform-neutral half of the cockpit adapter:
